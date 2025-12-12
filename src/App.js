@@ -1,12 +1,31 @@
 import { useState } from 'react';
 
+
 export default function MyApp() {
     const [count, setCount] = useState(0);
+    const [increment, setIncrement] = useState(1);
+    const [upgradeUsed, setUpgradeUsed] = useState(false);
+    const [auto, setAuto] = useState(false);
 
+
+    //Clicking
     function handleClick() {
-        setCount(count + 1);
+        setCount(count + increment);
     }
 
+    //Auto-Clicker
+    let intervalId = null;
+
+    const startAutoClicker = () => {
+        if (auto) return;
+        setAuto(true);
+
+        intervalId = setInterval(() => {
+            setCount(count => count + 1);
+        }, 1000);
+    };
+
+    //Monkey Counter
     function ButtonText({count}) {
         if (count === 1) {
             return (<>
@@ -19,6 +38,7 @@ export default function MyApp() {
         }
     }
 
+    //Monkey Face Changes
     function MonkeyFace() {
         if (count >= 400) {
             return (<>
@@ -62,7 +82,8 @@ export default function MyApp() {
         }
     }
 
-        return (
+
+    return (
             <>
                 <h1>MONKEY CLICKER!!!!</h1>
                 <div className="monkeyFace">
@@ -71,7 +92,29 @@ export default function MyApp() {
                     <ButtonText count={count}/>
                 </div>
                 <div className="monkeyShop">
-                    <button>SHOP!!!!</button>
+                    <h1>MONKEY SHOP!!!</h1>
+
+
+                    {count >= 50 && !upgradeUsed && (
+                        <button className="shopButton" onClick={() => {
+                            setCount(count - 50);
+                            setIncrement(2);
+                            setUpgradeUsed(true);
+                        }}>
+                            Click Upgrade (+1/click)
+                        </button>
+                    )}
+
+
+
+                    {count >= 25 && !upgradeUsed && !auto && (
+                        <button className="shopButton" onClick={() => {
+                            setCount(count => count - 25);
+                            startAutoClicker();}}>
+                            Monkey Auto Clicker (1/s)
+                        </button>
+                    )}
+
                 </div>
             </>
         );
