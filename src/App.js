@@ -4,8 +4,13 @@ import { useState } from 'react';
 export default function MyApp() {
     const [count, setCount] = useState(0);
     const [increment, setIncrement] = useState(1);
-    const [upgradeUsed, setUpgradeUsed] = useState(false);
+    const [particles, setParticles] = useState([]);
+
+    //Monkey Shop Const
+    const [upgradeA, setUpgradeA] = useState(false);
+    const [upgradeB, setUpgradeB] = useState(false);
     const [auto, setAuto] = useState(false);
+
 
 
     //Clicking
@@ -25,15 +30,68 @@ export default function MyApp() {
         }, 1000);
     };
 
+    //Monkey Particles
+    function spawnParticle(x, y) {
+        const id = Date.now() + Math.random(); // unique ID
+
+        setParticles(prev => [...prev, { id, x, y }]);
+
+        // remove particle after animation
+        setTimeout(() => {
+            setParticles(prev => prev.filter(p => p.id !== id));
+        }, 500);
+    }
+
+
     //Monkey Counter
     function ButtonText({count}) {
         if (count === 1) {
             return (<>
-                <button onClick={handleClick}>{count} monkey</button>
+            {particles.map(p => (
+                <img
+                    key={p.id}
+                    src="/monkey.png"
+                    alt=""
+                    style={{
+                        position: "absolute",
+                        left: p.x - 25,
+                        top: p.y - 25,
+                        width: "50px",
+                        height: "50px",
+                        pointerEvents: "none",
+                        animation: "floatUp 0.75s ease-out",
+                        zIndex: 9999,
+                    }}
+                />
+            ))}
+                <button onClick={(e) => {
+                    handleClick();
+                    spawnParticle(e.clientX, e.clientY);
+                }}>{count} monkey</button>
             </>);
         } else {
             return (<>
-                <button onClick={handleClick}>{count} monkeys</button>
+            {particles.map(p => (
+                <img
+                    key={p.id}
+                    src="/monkey.png"
+                    alt=""
+                    style={{
+                        position: "absolute",
+                        left: p.x - 25,
+                        top: p.y - 25,
+                        width: "50px",
+                        height: "50px",
+                        pointerEvents: "none",
+                        animation: "floatUp 0.75s ease-out",
+                        zIndex: 9999,
+                    }}
+                />
+            ))}
+                <button onClick={(e) => {
+                    handleClick();
+                    spawnParticle(e.clientX, e.clientY);
+                }}>{count} monkeys</button>
             </>);
         }
     }
@@ -92,26 +150,37 @@ export default function MyApp() {
                     <ButtonText count={count}/>
                 </div>
                 <div className="monkeyShop">
-                    <h1>MONKEY SHOP!!!</h1>
+                    <h1 className="shopTitle">MONKEY SHOP!!!</h1>
 
 
-                    {count >= 50 && !upgradeUsed && (
+                    {count >= 10 && !upgradeA && (
                         <button className="shopButton" onClick={() => {
-                            setCount(count - 50);
-                            setIncrement(2);
-                            setUpgradeUsed(true);
+                            setCount(count - 10);
+                            setIncrement(increment + 1);
+                            setUpgradeA(true);
                         }}>
-                            Click Upgrade (+1/click)
+                            10 -- Click Upgrade (+1/click)
+
+                        </button>
+                    )}
+
+                    {count >= 25 && !upgradeB && (
+                        <button className="shopButton" onClick={() => {
+                            setCount(count - 25);
+                            setIncrement(increment * 2);
+                            setUpgradeB(true);
+                        }}>
+                            25 -- Click Upgrade 2 (x2/Clicks)
+
                         </button>
                     )}
 
 
-
-                    {count >= 25 && !upgradeUsed && !auto && (
+                    {count >= 50 && !auto && (
                         <button className="shopButton" onClick={() => {
-                            setCount(count => count - 25);
+                            setCount(count => count - 50);
                             startAutoClicker();}}>
-                            Monkey Auto Clicker (1/s)
+                            50 -- Monkey Auto Clicker (1/s)
                         </button>
                     )}
 
