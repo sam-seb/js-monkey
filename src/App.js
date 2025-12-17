@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { BrowserRouter } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
 
 
 export default function MyApp() {
@@ -100,91 +102,102 @@ export default function MyApp() {
     function MonkeyFace() {
         if (count >= 400) {
             return (<>
-                <img src="bunda.png" alt="beautiful image of a monkey"/>
+                <img src="bunda.png" alt="An image of my friend"/>
             </>);
         }
         else if (300 <= count) {
             return (<>
-                <img src="joymonkey.gif" alt="beautiful image of a monkey"/>
+                <img src="joymonkey.gif" alt="Many monkeys holding hands and spinning in a circle"/>
             </>);
         }
         else if (250 <= count) {
             return (<>
-                <img src="monkeyspin.gif" alt="beautiful image of a monkey"/>
+                <img src="monkeyspin.gif" alt="A spinning gorilla"/>
             </>);
         }
         else if (200 <= count) {
             return (<>
-                <img src="victorymonkey.gif" alt="beautiful image of a monkey"/>
+                <img src="victorymonkey.gif" alt="'What a wonderful day' says a gorilla that is pounding his chest"/>
             </>);
         }
         else if (150 <= count) {
             return (<>
-                <img src="monkeyspin.gif" alt="beautiful image of a monkey"/>
+                <img src="monkeyspin.gif" alt="A spinning gorilla"/>
             </>);
         }
         else if (100 <= count) {
             return (<>
-                <img src="smilemonkey.jpg" alt="beautiful image of a monkey"/>
+                <img src="smilemonkey.jpg" alt="A smiling monkey"/>
             </>);
         }
         else if (50 <= count) {
             return (<>
-                <img src="monkey.jpg" alt="beautiful image of a monkey"/>
+                <img src="monkey.jpg" alt="A thinking monkey"/>
             </>);
         }
         else {
             return (<>
-                <img src="neutralmonkey.jpg" alt="beautiful image of a monkey"/>
+                <img src="neutralmonkey.jpg" alt="A monkey expressing neutrally"/>
             </>);
         }
     }
 
 
+
     return (
-            <>
-                <h1>MONKEY CLICKER!!!!</h1>
-                <div className="monkeyFace">
-                    <MonkeyFace/>
-                    <br/>
-                    <ButtonText count={count}/>
-                </div>
-                <div className="monkeyShop">
-                    <h1 className="shopTitle">MONKEY SHOP!!!</h1>
+        <>
+            <h1>MONKEY CLICKER!!!!</h1>
+            <div className="monkeyFace">
+                <MonkeyFace/>
+                <br/>
+                <ButtonText count={count}/>
+            </div>
+            <div className="monkeyShop">
+                <h1 className="shopTitle">MONKEY SHOP!!!</h1>
 
 
-                    {count >= 10 && !upgradeA && (
-                        <button className="shopButton" onClick={() => {
-                            setCount(count - 10);
-                            setIncrement(increment + 1);
-                            setUpgradeA(true);
-                        }}>
-                            10 -- Click Upgrade (+1/click)
+                {count >= 10 && !upgradeA && (
+                    <button className="shopButton" onClick={() => {
+                        setCount(count - 10);
+                        setIncrement(increment + 1);
+                        setUpgradeA(true);
+                    }}>
+                        10 -- Click Upgrade (+1/click)
 
-                        </button>
-                    )}
+                    </button>
+                )}
 
-                    {count >= 25 && !upgradeB && (
-                        <button className="shopButton" onClick={() => {
-                            setCount(count - 25);
-                            setIncrement(increment * 2);
-                            setUpgradeB(true);
-                        }}>
-                            25 -- Click Upgrade 2 (x2/Clicks)
+                {count >= 25 && !upgradeB && (
+                    <button className="shopButton" onClick={() => {
+                        setCount(count - 25);
+                        setIncrement(increment * 2);
+                        setUpgradeB(true);
+                    }}>
+                        25 -- Click Upgrade 2 (x2/Clicks)
 
-                        </button>
-                    )}
+                    </button>
+                )}
 
 
-                    {count >= 50 && !auto && (
-                        <button className="shopButton" onClick={() => {
-                            setCount(count => count - 50);
-                            startAutoClicker();}}>
-                            50 -- Monkey Auto Clicker (1/s)
-                        </button>
-                    )}
+                {count >= 50 && !auto && (
+                    <button className="shopButton" onClick={() => {
+                        setCount(count => count - 50);
+                        startAutoClicker();
+                    }}>
+                        50 -- Monkey Auto Clicker (1/s)
+                    </button>
+                )}
 
-                </div>
-            </>
-        );
+            </div>
+            <br/>
+            Monkey Clicker by <a href="https://github.com/sam-seb">sam-seb</a> is marked <a
+                href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a><img
+                src="https://mirrors.creativecommons.org/presskit/icons/cc.svg" alt=""
+                className="cc"/><img
+                    src="https://mirrors.creativecommons.org/presskit/icons/zero.svg" alt=""
+                    className="cc"/>
+            <a href="https://www.aihonestybadge.com" target="_blank" rel="noopener"><img src="https://www.aihonestybadge.com/badges/no-ai.svg" alt="No AI Badge" className="ai"/></a>
+
+        </>
+    );
 }
